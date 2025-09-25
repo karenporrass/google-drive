@@ -1,12 +1,7 @@
 <template>
-    <div class="mt-8 bg-white rounded-xl shadow p-6">
+    <div class="bg-white rounded-xl shadow p-6">
         <div class="flex items-center justify-between mb-4">
             <h2 class="text-xl font-semibold text-gray-800">Archivos subidos</h2>
-            <button @click="load"
-                class="px-3 py-1.5 rounded-lg text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition"
-                :disabled="loading">
-                {{ loading ? 'Cargando...' : 'Refrescar' }}
-            </button>
         </div>
 
         <div class="overflow-x-auto">
@@ -35,7 +30,7 @@
                             <span v-else class="text-gray-400 text-sm">No disponible</span>
                         </td>
                     </tr>
-                    <tr v-if="files.length === 0 && !loading">
+                    <tr v-if="files.length === 0">
                         <td colspan="4" class="px-4 py-4 text-center text-gray-500 text-sm">
                             No hay archivos subidos aún.
                         </td>
@@ -47,23 +42,16 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
-import axios from "axios";
+import { defineProps } from "vue";
 
-const files = ref([]);
-const loading = ref(false);
-
-const load = async () => {
-    loading.value = true;
-    try {
-        const res = await axios.get("/files");
-        files.value = res.data;
-    } catch (e) {
-        console.error("Error cargando archivos", e);
-    } finally {
-        loading.value = false;
+const props = defineProps({
+    files: {
+        type: Array,
+        required: true,
+        default: []
     }
-};
+})
+
 
 const formatSize = (bytes) => {
     if (!bytes) return "0 B";
@@ -72,11 +60,5 @@ const formatSize = (bytes) => {
     return (bytes / Math.pow(1024, i)).toFixed(1) + " " + sizes[i];
 };
 
-onMounted(() => {
-    load();
-    // Escucha el evento emitido desde FileUpload.vue
-    if (window.app) {
-        window.app.$on("uploaded", load);
-    }
-});
+
 </script>

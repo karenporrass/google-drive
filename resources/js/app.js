@@ -1,9 +1,7 @@
 import { createApp } from 'vue';
-import FileUpload from './components/FileUpload.vue';
-import FileList from './components/FileList.vue';
+import Files from './Pages/Files.vue'
 
 const app = createApp({});
-app.component('file-upload', FileUpload);
-app.component('file-list', FileList);
+app.component('files', Files)
 
 app.mount('#app');

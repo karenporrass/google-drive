@@ -8,10 +8,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-gray-100 p-6">
-    <div id="app" class="max-w-4xl mx-auto">
-        <file-upload @uploaded="$root.$emit('uploaded')"></file-upload>
-        <file-list></file-list>
+<body class="p-0 m-0">
+    <div id="app">
+        <files></files>
     </div>
 </body>
 

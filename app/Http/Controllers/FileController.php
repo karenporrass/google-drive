@@ -14,7 +14,7 @@ class FileController extends Controller
     public function upload(Request $request, GoogleDriveService $driveService)
     {
         $validator = Validator::make($request->all(), [
-            'file' => 'required|file|max:5120|mimes:pdf,csv,txt'
+            'file' => 'required|file|max:5120|mimes:pdf,csv'
         ]);
 
         if ($validator->fails()) {
@@ -66,7 +66,6 @@ class FileController extends Controller
             'mime'          => $mime,
             'size'          => $size,
             'uploaded_at'   => now(),
-            'user_id'       => null,
             'drive_id'      => $driveId,
         ]);
 
